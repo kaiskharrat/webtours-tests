@@ -1,0 +1,40 @@
+﻿Issue Type,Summary,Description,Priority,Labels
+Bug,BUG-01 - Réservations d'un client visibles avec un simple cookie modifié,"Le site identifie le client avec le seul cookie MTUserInfo. En y écrivant le nom d'un autre client, on voit ses réservations, son adresse et les 4 derniers chiffres de sa carte, sans mot de passe.
+
+Tests en échec : PT-05",Highest,PT-05
+Bug,BUG-02 - Recherche et réservation possibles sans connexion,"Les pages reservations.pl et welcome.pl?page=search s'ouvrent sans connexion. Le parcours va jusqu'à une facture sans nom de client.
+
+Tests en échec : PT-01, PT-02",Highest,PT-01 PT-02
+Bug,BUG-03 - Paiement accepté sans carte valide,"La réservation est confirmée avec une carte vide, en lettres (ABCDEFGH) ou expirée (01/20).
+
+Tests en échec : ET-13, ET-14, ET-15",Highest,ET-13 ET-14 ET-15
+Bug,BUG-04 - Nombre de passagers non contrôlé,"Les valeurs 0, -1 et abc sont acceptées. Avec -1, le total à payer est négatif (-338 $).
+
+Tests en échec : BT-04, BT-06, ET-12",High,BT-04 BT-06 ET-12
+Bug,BUG-05 - Page d'administration ouverte à tous,"admin.pl s'affiche sans connexion et permet de changer le comportement du serveur.
+
+Tests en échec : PT-06",High,PT-06
+Bug,BUG-06 - Mot de passe en clair dans l'URL,"Après un échec de connexion, le mot de passe saisi apparaît dans l'URL du cadre de menu (nav.pl?username=...&password=...).
+
+Tests en échec : PT-07",High,PT-07
+Bug,BUG-07 - Date de départ passée acceptée,"Des vols sont proposés pour hier et pour le 01/01/2020.
+
+Tests en échec : ET-09, BT-08",High,ET-09 BT-08
+Bug,BUG-08 - Retour accepté avant le départ,"Un aller-retour avec un retour 10 jours avant le départ est proposé.
+
+Tests en échec : ET-10",High,ET-10
+Bug,BUG-09 - Vol à 0 $ entre deux villes identiques,"La recherche Paris vers Paris propose 4 vols à 0 $.
+
+Tests en échec : ET-08",High,ET-08
+Bug,BUG-10 - Compte créé mais connexion impossible au-delà de 14 caractères,"L'inscription accepte plus de 14 caractères pour le nom et le mot de passe, mais les champs de connexion sont limités à 14.
+
+Tests en échec : BT-02, BT-03",High,BT-02 BT-03
+Bug,BUG-11 - Page vide pour une date impossible,"Avec la date 99/99/9999, la page ne contient que le titre Find Flight, sans message d'erreur.
+
+Tests en échec : ET-11",Medium,ET-11
+Bug,BUG-12 - Message trompeur quand le nom est vide,"Une inscription sans nom affiche « Your username is taken » au lieu d'indiquer que le nom est obligatoire.
+
+Tests en échec : ET-04",Low,ET-04
+Bug,BUG-13 - Prénom et nom collés sur la facture,"L'en-tête affiche « KaisKharrat's Flight Invoice » sans espace.
+
+Tests en échec : FT-13",Low,FT-13

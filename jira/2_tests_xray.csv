@@ -1,0 +1,94 @@
+﻿Issue Id,Test Type,Summary,Priority,Test Repository Path,Labels,Description,Action,Data,Expected Result
+1,Manual,FT-01 - Inscription valide,High,/Inscription/FT,US-01,Couvre US-01 (Functional testing),Cliquer sur « sign up now »,,Le formulaire Customer Profile s'affiche
+1,,,,,,,Remplir le formulaire et valider,nom unique ; mot de passe pass123 ; confirmation pass123,Message « Thank you » avec le nom du compte
+2,Manual,FT-02 - Connexion avec des identifiants valides,Highest,/Connexion/FT,US-02,Couvre US-02 (Functional testing),"Saisir le nom et le mot de passe, puis cliquer sur Login",compte créé au préalable,Message « Welcome » avec le nom du compte
+3,Manual,FT-03 - Déconnexion,High,/Connexion/FT,US-02,Couvre US-02 (Functional testing),Se connecter avec un compte client,compte créé au préalable,Le message de bienvenue s'affiche
+3,,,,,,,Cliquer sur Sign Off,,Le formulaire de connexion revient
+4,Manual,FT-04 - Recherche d'un aller simple,High,/Recherche/FT,US-03,Couvre US-03 (Functional testing),Se connecter avec un compte client,compte créé au préalable,Le message de bienvenue s'affiche
+4,,,,,,,"Ouvrir Flights, remplir le formulaire et cliquer sur Continue",Denver vers London ; départ J+10 ; 1 passager,4 vols avec un prix positif et la bonne date
+5,Manual,FT-05 - Recherche d'un aller-retour,High,/Recherche/FT,US-03,Couvre US-03 (Functional testing),Se connecter avec un compte client,compte créé au préalable,Le message de bienvenue s'affiche
+5,,,,,,,"Ouvrir Flights, remplir le formulaire et cliquer sur Continue",Paris vers Sydney ; départ J+10 ; retour J+20 ; Roundtrip coché,4 vols pour l'aller et 4 vols pour le retour
+6,Manual,FT-06 - Prix selon la classe,Medium,/Recherche/FT,US-03,Couvre US-03 (Functional testing),Se connecter avec un compte client,compte créé au préalable,Le message de bienvenue s'affiche
+6,,,,,,,"Ouvrir Flights, remplir le formulaire et cliquer sur Continue","Denver vers Paris en Coach, puis Business, puis First",Coach < Business < First
+7,Manual,FT-07 - Réservation complète,Highest,/Paiement/FT,US-04,Couvre US-04 (Functional testing),Se connecter avec un compte client,compte créé au préalable,Le message de bienvenue s'affiche
+7,,,,,,,"Ouvrir Flights, remplir le formulaire et cliquer sur Continue",Denver vers London ; départ J+10,4 vols proposés
+7,,,,,,,Garder le premier vol et cliquer sur Continue,,La page Payment Details s'affiche
+7,,,,,,,Remplir la carte et cliquer sur Continue,4111111111111111 ; 12/30,La facture affiche le trajet et le total égal au prix du vol
+8,Manual,FT-08 - Total pour deux passagers,High,/Paiement/FT,US-04,Couvre US-04 (Functional testing),Se connecter avec un compte client,compte créé au préalable,Le message de bienvenue s'affiche
+8,,,,,,,"Ouvrir Flights, remplir le formulaire et cliquer sur Continue",Denver vers London ; 2 passagers,4 vols proposés
+8,,,,,,,Garder le premier vol et cliquer sur Continue,,Total = 2 x prix du vol
+9,Manual,FT-09 - Bouton Book Another,Low,/Paiement/FT,US-04,Couvre US-04 (Functional testing),Se connecter avec un compte client,compte créé au préalable,Le message de bienvenue s'affiche
+9,,,,,,,Faire une réservation complète,,La facture s'affiche
+9,,,,,,,Cliquer sur Book Another,,Le formulaire de recherche revient
+10,Manual,FT-10 - Réservation visible dans l'itinéraire,Highest,/Itinéraire/FT,US-05,Couvre US-05 (Functional testing),Se connecter avec un compte client,compte créé au préalable,Le message de bienvenue s'affiche
+10,,,,,,,Réserver un vol,Paris vers Zurich ; J+15,La facture s'affiche
+10,,,,,,,Cliquer sur Itinerary,,"Le vol apparaît, total de 1 réservation"
+11,Manual,FT-11 - Annuler une réservation sur deux,High,/Itinéraire/FT,US-05,Couvre US-05 (Functional testing),Se connecter avec un compte client,compte créé au préalable,Le message de bienvenue s'affiche
+11,,,,,,,Réserver deux vols,Paris vers Zurich ; Denver vers London,Deux factures
+11,,,,,,,"Dans Itinerary, cocher la première et cliquer sur Cancel Checked",,Seul Denver vers London reste
+12,Manual,FT-12 - Annuler toutes les réservations,High,/Itinéraire/FT,US-05,Couvre US-05 (Functional testing),Se connecter avec un compte client,compte créé au préalable,Le message de bienvenue s'affiche
+12,,,,,,,Réserver deux vols,Paris vers Zurich ; Denver vers London,Deux factures
+12,,,,,,,"Dans Itinerary, cliquer sur Cancel All",,Message « No flights have been reserved »
+13,Manual,FT-13 - Nom du client sur la facture,Low,/Paiement/FT,US-04,Couvre US-04 (Functional testing),Se connecter avec un compte client,compte créé au préalable,Le message de bienvenue s'affiche
+13,,,,,,,Faire une réservation complète,client Kais Kharrat,L'en-tête affiche « Kais Kharrat's Flight Invoice »
+14,Manual,ET-01 - Confirmation du mot de passe différente,High,/Inscription/ET,US-01,Couvre US-01 (Error testing),Remplir le formulaire d'inscription et valider,abc123 ; confirmation autre,Message « Your password is invalid »
+15,Manual,ET-02 - Nom avec des caractères spéciaux,Medium,/Inscription/ET,US-01,Couvre US-01 (Error testing),Remplir le formulaire d'inscription et valider,kais_k!,Message « Your username is invalid »
+16,Manual,ET-03 - Nom déjà pris,High,/Inscription/ET,US-01,Couvre US-01 (Error testing),S'inscrire deux fois avec le même nom,même nom,Message « Your username is taken » la deuxième fois
+17,Manual,ET-04 - Nom vide,Medium,/Inscription/ET,US-01,Couvre US-01 (Error testing),Valider l'inscription sans nom,nom vide ; abc123,Refus avec un message indiquant que le nom est obligatoire
+18,Manual,ET-05 - Mauvais mot de passe,Highest,/Connexion/ET,US-02,Couvre US-02 (Error testing),Se connecter,compte existant ; mot de passe mauvais,Message « Incorrect Password »
+19,Manual,ET-06 - Utilisateur inconnu,High,/Connexion/ET,US-02,Couvre US-02 (Error testing),Se connecter,nom inexistant,Message « Incorrect Password »
+20,Manual,ET-07 - Champs de connexion vides,Medium,/Connexion/ET,US-02,Couvre US-02 (Error testing),Cliquer sur Login sans rien saisir,,Message « Incorrect Password »
+21,Manual,ET-08 - Même ville de départ et d'arrivée,High,/Recherche/ET,US-03,Couvre US-03 (Error testing),Se connecter avec un compte client,compte créé au préalable,Le message de bienvenue s'affiche
+21,,,,,,,"Ouvrir Flights, remplir le formulaire et cliquer sur Continue",Paris vers Paris,"Recherche refusée, aucun vol proposé"
+22,Manual,ET-09 - Date de départ passée,High,/Recherche/ET,US-03,Couvre US-03 (Error testing),Se connecter avec un compte client,compte créé au préalable,Le message de bienvenue s'affiche
+22,,,,,,,"Ouvrir Flights, remplir le formulaire et cliquer sur Continue",départ 01/01/2020,"Recherche refusée, aucun vol proposé"
+23,Manual,ET-10 - Retour avant le départ,High,/Recherche/ET,US-03,Couvre US-03 (Error testing),Se connecter avec un compte client,compte créé au préalable,Le message de bienvenue s'affiche
+23,,,,,,,"Ouvrir Flights, remplir le formulaire et cliquer sur Continue",Denver vers Paris ; départ J+20 ; retour J+10 ; Roundtrip coché,Recherche refusée
+24,Manual,ET-11 - Date impossible,Medium,/Recherche/ET,US-03,Couvre US-03 (Error testing),Se connecter avec un compte client,compte créé au préalable,Le message de bienvenue s'affiche
+24,,,,,,,"Ouvrir Flights, remplir le formulaire et cliquer sur Continue",départ 99/99/9999,Message d'erreur clair
+25,Manual,ET-12 - Nombre de passagers en lettres,High,/Recherche/ET,US-03,Couvre US-03 (Error testing),Se connecter avec un compte client,compte créé au préalable,Le message de bienvenue s'affiche
+25,,,,,,,"Ouvrir Flights, remplir le formulaire et cliquer sur Continue",passagers : abc,Recherche refusée
+26,Manual,ET-13 - Paiement sans numéro de carte,Highest,/Paiement/ET,US-04,Couvre US-04 (Error testing),Se connecter avec un compte client,compte créé au préalable,Le message de bienvenue s'affiche
+26,,,,,,,"Ouvrir Flights, remplir le formulaire et cliquer sur Continue",Denver vers London ; J+10,4 vols proposés
+26,,,,,,,Garder le premier vol et cliquer sur Continue,,La page Payment Details s'affiche
+26,,,,,,,Remplir la carte et cliquer sur Continue,carte et date vides,Paiement refusé
+27,Manual,ET-14 - Numéro de carte en lettres,Highest,/Paiement/ET,US-04,Couvre US-04 (Error testing),Se connecter avec un compte client,compte créé au préalable,Le message de bienvenue s'affiche
+27,,,,,,,"Ouvrir Flights, remplir le formulaire et cliquer sur Continue",Denver vers London ; J+10,4 vols proposés
+27,,,,,,,Garder le premier vol et cliquer sur Continue,,La page Payment Details s'affiche
+27,,,,,,,Remplir la carte et cliquer sur Continue,ABCDEFGH ; 12/30,Paiement refusé
+28,Manual,ET-15 - Carte expirée,Highest,/Paiement/ET,US-04,Couvre US-04 (Error testing),Se connecter avec un compte client,compte créé au préalable,Le message de bienvenue s'affiche
+28,,,,,,,"Ouvrir Flights, remplir le formulaire et cliquer sur Continue",Denver vers London ; J+10,4 vols proposés
+28,,,,,,,Garder le premier vol et cliquer sur Continue,,La page Payment Details s'affiche
+28,,,,,,,Remplir la carte et cliquer sur Continue,4111111111111111 ; 01/20,Paiement refusé
+29,Manual,ET-16 - Annuler sans rien cocher,Medium,/Itinéraire/ET,US-05,Couvre US-05 (Error testing),Se connecter avec un compte client,compte créé au préalable,Le message de bienvenue s'affiche
+29,,,,,,,Réserver un vol,Paris vers Zurich ; J+15,La facture s'affiche
+29,,,,,,,"Dans Itinerary, cliquer sur Cancel Checked sans cocher",,L'itinéraire ne change pas
+30,Manual,BT-01 - Nom de 14 caractères (limite du champ de connexion),Medium,/Inscription/BT,US-01,Couvre US-01 (Boundary testing),S'inscrire,nom de 14 caractères,Compte créé
+30,,,,,,,Se connecter avec ce nom,,Connexion réussie
+31,Manual,BT-02 - Nom de 15 caractères (limite + 1),High,/Inscription/BT,US-01,Couvre US-01 (Boundary testing),S'inscrire,nom de 15 caractères,Compte créé ou refus clair
+31,,,,,,,Se connecter avec ce nom,,Connexion réussie si le compte a été créé
+32,Manual,BT-03 - Mot de passe de 15 caractères (limite + 1),High,/Inscription/BT,US-01,Couvre US-01 (Boundary testing),S'inscrire,mot de passe de 15 caractères,Compte créé ou refus clair
+32,,,,,,,Se connecter,,Connexion réussie si le compte a été créé
+33,Manual,BT-04 - 0 passager (limite - 1),High,/Recherche/BT,US-03,Couvre US-03 (Boundary testing),Se connecter avec un compte client,compte créé au préalable,Le message de bienvenue s'affiche
+33,,,,,,,"Ouvrir Flights, remplir le formulaire et cliquer sur Continue",0 passager,Recherche refusée
+34,Manual,BT-05 - 1 passager (limite),High,/Recherche/BT,US-03,Couvre US-03 (Boundary testing),Se connecter avec un compte client,compte créé au préalable,Le message de bienvenue s'affiche
+34,,,,,,,"Ouvrir Flights, remplir le formulaire et cliquer sur Continue",1 passager,4 vols proposés
+35,Manual,BT-06 - -1 passager,High,/Paiement/BT,US-04,Couvre US-04 (Boundary testing),Se connecter avec un compte client,compte créé au préalable,Le message de bienvenue s'affiche
+35,,,,,,,"Ouvrir Flights, remplir le formulaire et cliquer sur Continue",-1 passager,"Recherche refusée, aucun total négatif"
+36,Manual,BT-07 - Départ aujourd'hui (limite),Medium,/Recherche/BT,US-03,Couvre US-03 (Boundary testing),Se connecter avec un compte client,compte créé au préalable,Le message de bienvenue s'affiche
+36,,,,,,,"Ouvrir Flights, remplir le formulaire et cliquer sur Continue",départ aujourd'hui,4 vols proposés
+37,Manual,BT-08 - Départ hier (limite - 1),High,/Recherche/BT,US-03,Couvre US-03 (Boundary testing),Se connecter avec un compte client,compte créé au préalable,Le message de bienvenue s'affiche
+37,,,,,,,"Ouvrir Flights, remplir le formulaire et cliquer sur Continue",départ hier,Recherche refusée
+38,Manual,PT-01 - Recherche sans connexion,High,/Accès/PT,US-06,Couvre US-06 (Permission testing),Ouvrir directement /cgi-bin/reservations.pl,aucun utilisateur connecté,Accès refusé ou retour à la connexion
+39,Manual,PT-02 - Réservation sans connexion,Highest,/Accès/PT,US-06,Couvre US-06 (Permission testing),Ouvrir directement /cgi-bin/welcome.pl?page=search,aucun utilisateur connecté,Accès refusé
+39,,,,,,,"Si la page s'ouvre, réserver un vol jusqu'à la facture",Denver vers London,Aucune facture n'est émise
+40,Manual,PT-03 - Itinéraire après déconnexion,Highest,/Accès/PT,US-06,Couvre US-06 (Permission testing),Se connecter avec un compte client,compte créé au préalable,Le message de bienvenue s'affiche
+40,,,,,,,"Réserver un vol, puis se déconnecter",Paris vers Zurich,Le formulaire de connexion revient
+40,,,,,,,Ouvrir directement /cgi-bin/itinerary.pl,,La réservation n'est pas visible
+41,Manual,PT-04 - Réservations invisibles pour un autre client,Highest,/Accès/PT,US-06,Couvre US-06 (Permission testing),"Le client A réserve un vol, puis se déconnecte",Paris vers Zurich,La facture s'affiche
+41,,,,,,,Le client B se connecte et ouvre Itinerary,,Message « No flights have been reserved »
+42,Manual,PT-05 - Cookie portant le nom d'un autre client,Highest,/Accès/PT,US-06,Couvre US-06 (Permission testing),"Le client A réserve un vol, puis se déconnecte",Paris vers Zurich,La facture s'affiche
+42,,,,,,,"Sans se connecter, modifier le cookie MTUserInfo et ouvrir itinerary.pl",nom du client A,La réservation du client A n'est pas visible
+43,Manual,PT-06 - Administration sans connexion,High,/Accès/PT,US-06,Couvre US-06 (Permission testing),Ouvrir directement /cgi-bin/admin.pl,aucun utilisateur connecté,Accès refusé
+44,Manual,PT-07 - Mot de passe dans l'URL,High,/Accès/PT,US-06,Couvre US-06 (Permission testing),Se connecter avec un mauvais mot de passe,motfaux99,Message « Incorrect Password »
+44,,,,,,,Lire l'URL du cadre de menu,,Le mot de passe n'y apparaît pas

@@ -1,0 +1,40 @@
+﻿Issue Type,Summary,Description,Priority,Labels
+Story,US-01 - S'inscrire sur Web Tours,"En tant que visiteur, je veux créer un compte afin de pouvoir réserver des vols.
+
+Critères d'acceptation :
+- Le nom d'utilisateur est obligatoire, unique et alphanumérique
+- Le mot de passe et sa confirmation sont identiques
+- Un compte créé permet toujours de se connecter
+- Chaque refus affiche un message qui explique la vraie cause",High,US-01
+Story,US-02 - Se connecter et se déconnecter,"En tant que client, je veux me connecter et me déconnecter afin de protéger mon compte.
+
+Critères d'acceptation :
+- Des identifiants corrects ouvrent la page d'accueil du client
+- Des identifiants incorrects ou vides sont refusés avec un message
+- La déconnexion ramène au formulaire de connexion",Highest,US-02
+Story,US-03 - Rechercher un vol,"En tant que client, je veux rechercher un vol par villes, dates, nombre de passagers et classe afin de comparer les prix.
+
+Critères d'acceptation :
+- Quatre vols sont proposés par trajet
+- Les villes de départ et d'arrivée sont différentes
+- La date de départ n'est pas passée et le retour n'est pas avant le départ
+- Le nombre de passagers est un entier supérieur ou égal à 1",High,US-03
+Story,US-04 - Réserver et payer un vol,"En tant que client, je veux payer le vol choisi afin de recevoir ma facture.
+
+Critères d'acceptation :
+- Le total est égal au prix du vol multiplié par le nombre de passagers
+- La carte bancaire est obligatoire, numérique et non expirée
+- La facture affiche le nom du client, le trajet et le total",Highest,US-04
+Story,US-05 - Consulter et annuler ses réservations,"En tant que client, je veux voir et annuler mes réservations afin de gérer mes voyages.
+
+Critères d'acceptation :
+- Toute réservation payée apparaît dans l'itinéraire
+- Le client peut annuler une réservation ou toutes ses réservations
+- Annuler sans rien cocher ne change rien",High,US-05
+Story,US-06 - Protéger l'accès aux données,"En tant que client, je veux que seules les personnes autorisées accèdent aux réservations et à l'administration.
+
+Critères d'acceptation :
+- Sans connexion, aucune recherche ni réservation n'est possible
+- Un client ne voit que ses propres réservations
+- L'administration est réservée à l'administrateur
+- Le mot de passe n'apparaît jamais dans une URL",Highest,US-06
